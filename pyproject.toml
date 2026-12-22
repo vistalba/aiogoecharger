@@ -32,7 +32,7 @@ Changelog = "https://github.com/vistalba/aiogoecharger/releases"
 
 [dependency-groups]
 dev = [
-    "goecharger==0.0.16",
+    "goecharger==0.1.0",
     "mypy>=1.13",
     "pytest>=8.3",
     "pytest-asyncio>=0.25",
