@@ -289,6 +289,7 @@ async def test_charge_limit_invalid_v1(energy: float) -> None:
         lambda c: c.async_set_pv_starting_power(1400),
         lambda c: c.async_set_daily_trip_time(time(7, 30)),
         lambda c: c.async_set_daily_trip_energy(20),
+        lambda c: c.async_set_pv_data(-1500),
     ],
 )
 async def test_v2_only(fake: FakeCharger, serve: Serve, call: Callable[[GoeCharger], Any]) -> None:
@@ -338,6 +339,16 @@ V2_SETTERS = [
     (lambda c: c.async_set_daily_trip_time(time(23, 59, 59)), "att=86399", {"att": 86399}),
     (lambda c: c.async_set_daily_trip_energy(18.5), "ate=18500", {"ate": 18500}),
     (lambda c: c.async_set_daily_trip_energy(0), "ate=0", {"ate": 0}),
+    (
+        lambda c: c.async_set_pv_data(-1500, 2500, 0),
+        "ids=%7B%22pGrid%22%3A-1500.0%2C%22pPv%22%3A2500.0%2C%22pAkku%22%3A0.0%7D",
+        {"pgrid": -1500.0, "ppv": 2500.0, "pakku": 0.0, "dsrc": "custom"},
+    ),
+    (
+        lambda c: c.async_set_pv_data(800),
+        "ids=%7B%22pGrid%22%3A800.0%7D",
+        {"pgrid": 800.0, "ppv": None, "pakku": None},
+    ),
     (lambda c: c.async_set_raw({"fna": 'my "charger"'}), "fna=%22my%20%5C%22charger%5C%22%22", {}),
     (
         lambda c: c.async_set_raw({"amp": 8, "frc": 2}),
@@ -490,6 +501,9 @@ async def test_daily_trip_time_needs_time(fake: FakeCharger, serve: Serve) -> No
         (lambda c: c.async_set_pv_starting_power(-1), "power must be at least 0"),
         (lambda c: c.async_set_daily_trip_energy(float("nan")), "energy must be a finite"),
         (lambda c: c.async_set_daily_trip_energy(-1), "energy must be at least 0"),
+        (lambda c: c.async_set_pv_data(float("nan")), "grid must be a finite"),
+        (lambda c: c.async_set_pv_data(0, float("inf")), "pv must be a finite"),
+        (lambda c: c.async_set_pv_data(0, 0, float("nan")), "battery must be a finite"),
     ],
 )
 async def test_v2_settings_invalid(

@@ -90,6 +90,7 @@ advanced Internet settings: *Local HTTP API v2* (hardware v3 and newer) and/or
 | `async_set_pv_starting_power(W)` | – | `fst` |
 | `async_set_daily_trip_time(datetime.time)` | – | `att` (seconds since the start of the day) |
 | `async_set_daily_trip_energy(kWh)` | – | `ate` (Wh) |
+| `async_set_pv_data(grid, pv=None, battery=None)` | – | `ids` (W; grid: from the grid positive, battery: discharging positive; send every 5 s) |
 | `async_reboot()` | – | `rst` |
 
 Currents are whole amperes from 6 to 32; other values raise `ValueError`.
@@ -152,6 +153,9 @@ charger does not send it.
 | `eco_max_price` | ct/kWh | – | `awp` |
 | `use_pv_surplus`, `pv_starting_power` | –, W | – | `fup`, `fst` |
 | `daily_trip_time`, `daily_trip_energy` | `datetime.time`, kWh | – | `att`, `ate` |
+| `pv_data_grid`, `pv_data_pv`, `pv_data_battery` | W | – | `pgrid`, `ppv`, `pakku` (data sent with `ids`, `None` after about 10 s) |
+| `pv_data_source`, `pv_data_age` | –, s | – | `dsrc`, `rbt` - `inva` |
+| `pv_average_grid`, `pv_average_pv`, `pv_average_battery` | W | – | `pvopt_averagePGrid`, `pvopt_averagePPv`, `pvopt_averagePAkku` |
 | `charging_duration` | s | – | `cdi` (current or last charging) |
 | `power_average` | W | – | `tpa` (30 s) |
 | `grid_frequency` | Hz | – | `fhz` (`None` if the charger sends 0) |

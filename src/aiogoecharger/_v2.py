@@ -107,6 +107,8 @@ STATUS_KEYS: Final = (
     "cards", *(f"c{index}e" for index in range(CARD_COUNT)),
     "lmo", "awp", "fup", "fst", "att", "ate",
     "cdi", "tpa", "fhz", "whs", "whg", "whb", "who", "cus",
+    "pgrid", "ppv", "pakku", "dsrc", "inva",
+    "pvopt_averagePGrid", "pvopt_averagePPv", "pvopt_averagePAkku",
 )  # fmt: skip
 
 SECONDS_PER_DAY: Final = 24 * 3600
@@ -237,6 +239,14 @@ def _daily_trip_time(status: Mapping[str, Any]) -> time | None:
     return time(seconds // 3600, seconds // 60 % 60, seconds % 60)
 
 
+def _pv_data_age(status: Mapping[str, Any]) -> float | None:
+    # inva: rbt when the data was received
+    received, uptime = get_int(status, "inva"), get_int(status, "rbt")
+    if received is None or uptime is None or uptime < received:
+        return None
+    return (uptime - received) / 1000
+
+
 def _kwh(status: Mapping[str, Any], key: str) -> float | None:
     return round_or_none(get_float(status, key, 0.001), 5)
 
@@ -297,6 +307,14 @@ def parse_status(status: Mapping[str, Any]) -> ChargerStatus:
         pv_starting_power=get_float(status, "fst"),
         daily_trip_time=_daily_trip_time(status),
         daily_trip_energy=_kwh(status, "ate"),
+        pv_data_grid=get_float(status, "pgrid"),
+        pv_data_pv=get_float(status, "ppv"),
+        pv_data_battery=get_float(status, "pakku"),
+        pv_data_source=get_str(status, "dsrc"),
+        pv_data_age=_pv_data_age(status),
+        pv_average_grid=get_float(status, "pvopt_averagePGrid"),
+        pv_average_pv=get_float(status, "pvopt_averagePPv"),
+        pv_average_battery=get_float(status, "pvopt_averagePAkku"),
         charging_duration=_charging_duration(status),
         power_average=round_or_none(get_float(status, "tpa"), 1),
         grid_frequency=_grid_frequency(status),

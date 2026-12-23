@@ -463,6 +463,41 @@ def test_parse_v2_daily_trip_time(att: int | None, expected: time | None) -> Non
     assert parse_v2(raw).daily_trip_time == expected
 
 
+def test_parse_v2_pv_data() -> None:
+    """Data received with ids: values, source and age."""
+    raw = {
+        **load_fixture("v2/v4_fw60.6_charging.json"),
+        "pgrid": -1500,
+        "ppv": 2500,
+        "pakku": 0,
+        "dsrc": "custom",
+        "rbt": 84510815,
+        "inva": 84510721,
+        "pvopt_averagePGrid": -3000,
+        "pvopt_averagePPv": 4000,
+        "pvopt_averagePAkku": 0,
+    }
+    status = parse_v2(raw)
+    assert status.pv_data_grid == -1500
+    assert status.pv_data_pv == 2500
+    assert status.pv_data_battery == 0
+    assert status.pv_data_source == "custom"
+    assert status.pv_data_age == 0.094
+    assert status.pv_average_grid == -3000
+    assert status.pv_average_pv == 4000
+    assert status.pv_average_battery == 0
+
+
+def test_parse_v2_no_pv_data() -> None:
+    """Without data (recorded charger): None; age None if inva is later than rbt."""
+    status = parse_v2(load_fixture("v2/v4_fw60.6_charging.json"))
+    assert status.pv_data_grid is None
+    assert status.pv_data_source is None
+    assert status.pv_data_age is None
+    raw = {**load_fixture("v2/v4_fw60.6_charging.json"), "inva": 200, "rbt": 100}
+    assert parse_v2(raw).pv_data_age is None
+
+
 def test_parse_v2_modes_and_session_details() -> None:
     """Charging mode, eco and PV settings, charging duration, energy by source."""
     status = parse_v2(load_fixture("v2/v4_fw60.6_charging.json"))
