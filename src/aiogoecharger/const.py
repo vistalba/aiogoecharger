@@ -127,7 +127,7 @@ class LogicMode(StrEnum):
     ECO = "eco"
     """Charge when the electricity price is low or with PV surplus."""
     NEXT_TRIP = "next_trip"
-    """Charge the energy needed for the next trip in time."""
+    """Daily Trip: charge the energy needed for the next trip in time."""
 
 
 class CableUnlockStatus(StrEnum):

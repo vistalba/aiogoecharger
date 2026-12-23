@@ -137,17 +137,17 @@ class ChargerStatus:
     charging_reason: int | None = None
     """Reason why the car charges or not (v2 ``modelStatus``)."""
     logic_mode: LogicMode | None = None
-    """Charging mode: default, eco or next trip (v2 ``lmo``)."""
+    """Charging mode: default, eco or Daily Trip (v2 ``lmo``)."""
     eco_max_price: float | None = None
     """Eco mode: charge below this price in ct/kWh (v2 ``awp``)."""
     use_pv_surplus: bool | None = None
     """Eco mode: charge with PV surplus (v2 ``fup``)."""
     pv_starting_power: float | None = None
     """PV surplus in W from which charging starts (v2 ``fst``)."""
-    next_trip_time: time | None = None
-    """Next trip mode: departure time, local time of the charger (v2 ``att``)."""
-    next_trip_energy: float | None = None
-    """Next trip mode: energy to charge until the departure in kWh (v2 ``ate``)."""
+    daily_trip_time: time | None = None
+    """Daily Trip: departure time, local time of the charger (v2 ``att``)."""
+    daily_trip_energy: float | None = None
+    """Daily Trip: energy to charge until the departure in kWh (v2 ``ate``)."""
     charging_duration: float | None = None
     """Duration of the current or last charging in s (v2 ``cdi``)."""
     power_average: float | None = None
