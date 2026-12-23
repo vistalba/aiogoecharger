@@ -84,12 +84,12 @@ advanced Internet settings: *Local HTTP API v2* (hardware v3 and newer) and/or
 | `async_set_led_colors(standby=, charging=, finished=)` | `cid`, `cch`, `cfi` (number) | `cid`, `cch`, `cfi` (`"#RRGGBB"`) |
 | `async_set_button_current(step, A)` | `al1` ... `al5` | `clp` (list, read and written) |
 | `async_set_phase_mode(PhaseMode)` | – | `psm` 0/1/2 |
-| `async_set_logic_mode(LogicMode)` | – | `lmo` 3/4/5 (default, eco, next trip) |
+| `async_set_logic_mode(LogicMode)` | – | `lmo` 3/4/5 (default, eco, Daily Trip) |
 | `async_set_eco_max_price(ct/kWh)` | – | `awp` |
 | `async_set_use_pv_surplus(bool)` | – | `fup` |
 | `async_set_pv_starting_power(W)` | – | `fst` |
-| `async_set_next_trip_time(datetime.time)` | – | `att` (seconds since the start of the day) |
-| `async_set_next_trip_energy(kWh)` | – | `ate` (Wh) |
+| `async_set_daily_trip_time(datetime.time)` | – | `att` (seconds since the start of the day) |
+| `async_set_daily_trip_energy(kWh)` | – | `ate` (Wh) |
 | `async_reboot()` | – | `rst` |
 
 Currents are whole amperes from 6 to 32; other values raise `ValueError`.
@@ -151,7 +151,7 @@ charger does not send it.
 | `logic_mode` | `LogicMode` | – | `lmo` |
 | `eco_max_price` | ct/kWh | – | `awp` |
 | `use_pv_surplus`, `pv_starting_power` | –, W | – | `fup`, `fst` |
-| `next_trip_time`, `next_trip_energy` | `datetime.time`, kWh | – | `att`, `ate` |
+| `daily_trip_time`, `daily_trip_energy` | `datetime.time`, kWh | – | `att`, `ate` |
 | `charging_duration` | s | – | `cdi` (current or last charging) |
 | `power_average` | W | – | `tpa` (30 s) |
 | `grid_frequency` | Hz | – | `fhz` (`None` if the charger sends 0) |

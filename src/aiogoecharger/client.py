@@ -433,7 +433,7 @@ class GoeCharger:
         await self.async_set_raw({"psm": value})
 
     async def async_set_logic_mode(self, mode: LogicMode) -> None:
-        """Set the charging mode: default, eco or next trip (``lmo``, API v2 only)."""
+        """Set the charging mode: default, eco or Daily Trip (``lmo``, API v2 only)."""
         await self._require(ApiVersion.V2, "Logic mode")
         value = {LogicMode.DEFAULT: 3, LogicMode.ECO: 4, LogicMode.NEXT_TRIP: 5}[LogicMode(mode)]
         await self.async_set_raw({"lmo": value})
@@ -456,21 +456,21 @@ class GoeCharger:
             raise ValueError(f"power must be at least 0, got {power}")
         await self.async_set_raw({"fst": power})
 
-    async def async_set_next_trip_time(self, departure: time) -> None:
-        """Set the departure time of the next trip mode (``att``, API v2 only).
+    async def async_set_daily_trip_time(self, departure: time) -> None:
+        """Set the departure time of Daily Trip (``att``, API v2 only).
 
         Local time of the charger; seconds since the start of the day.
         """
-        await self._require(ApiVersion.V2, "Next trip time")
+        await self._require(ApiVersion.V2, "Daily Trip time")
         if not isinstance(departure, time):
             raise TypeError(f"departure must be a datetime.time, got {departure!r}")
         await self.async_set_raw(
             {"att": departure.hour * 3600 + departure.minute * 60 + departure.second}
         )
 
-    async def async_set_next_trip_energy(self, energy: float) -> None:
+    async def async_set_daily_trip_energy(self, energy: float) -> None:
         """Set the energy in kWh to charge until the departure (``ate``, API v2 only)."""
-        await self._require(ApiVersion.V2, "Next trip energy")
+        await self._require(ApiVersion.V2, "Daily Trip energy")
         energy = _check_finite(energy, "energy")
         if energy < 0:
             raise ValueError(f"energy must be at least 0, got {energy}")

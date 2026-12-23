@@ -229,7 +229,7 @@ def _grid_frequency(status: Mapping[str, Any]) -> float | None:
     return round(frequency, 3) if frequency else None
 
 
-def _next_trip_time(status: Mapping[str, Any]) -> time | None:
+def _daily_trip_time(status: Mapping[str, Any]) -> time | None:
     # Seconds since the start of the day
     seconds = get_int(status, "att")
     if seconds is None or not 0 <= seconds < SECONDS_PER_DAY:
@@ -295,8 +295,8 @@ def parse_status(status: Mapping[str, Any]) -> ChargerStatus:
         eco_max_price=get_float(status, "awp"),
         use_pv_surplus=get_bool(status, "fup"),
         pv_starting_power=get_float(status, "fst"),
-        next_trip_time=_next_trip_time(status),
-        next_trip_energy=_kwh(status, "ate"),
+        daily_trip_time=_daily_trip_time(status),
+        daily_trip_energy=_kwh(status, "ate"),
         charging_duration=_charging_duration(status),
         power_average=round_or_none(get_float(status, "tpa"), 1),
         grid_frequency=_grid_frequency(status),
