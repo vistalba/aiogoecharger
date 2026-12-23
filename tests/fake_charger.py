@@ -52,6 +52,7 @@ V2_WRITABLE = frozenset(
         "fst",
         "att",
         "ate",
+        "ids",
         "trx",
         "lse",
         "cid",
@@ -154,6 +155,13 @@ class FakeCharger:
                 continue
             if key == "rst":
                 self.reboots += 1
+            elif key == "ids":
+                # Read back as pgrid, ppv, pakku; missing values are null
+                status["pgrid"] = value.get("pGrid")
+                status["ppv"] = value.get("pPv")
+                status["pakku"] = value.get("pAkku")
+                status["dsrc"] = "custom"
+                status["inva"] = status.get("rbt")
             else:
                 status[key] = value
             result[key] = True

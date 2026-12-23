@@ -476,6 +476,27 @@ class GoeCharger:
             raise ValueError(f"energy must be at least 0, got {energy}")
         await self.async_set_raw({"ate": round(energy * 1000)})
 
+    async def async_set_pv_data(
+        self, grid: float, pv: float | None = None, battery: float | None = None
+    ) -> None:
+        """Send PV surplus data to the charger (``ids``, API v2 only).
+
+        Power in W. ``grid``: positive = from the grid, negative = to the
+        grid. ``pv``: PV production. ``battery``: positive = discharging,
+        negative = charging. ``None`` leaves a value out.
+
+        The charger uses the data for its PV surplus charging (eco mode with
+        PV surplus) and forgets it after about 10 seconds: send it every
+        5 seconds.
+        """
+        await self._require(ApiVersion.V2, "PV data")
+        data = {"pGrid": _check_finite(grid, "grid")}
+        if pv is not None:
+            data["pPv"] = _check_finite(pv, "pv")
+        if battery is not None:
+            data["pAkku"] = _check_finite(battery, "battery")
+        await self.async_set_raw({"ids": data})
+
     async def async_reboot(self) -> None:
         """Restart the charger (``rst``, API v2 only)."""
         await self._require(ApiVersion.V2, "Reboot")

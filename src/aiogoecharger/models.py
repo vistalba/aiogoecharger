@@ -148,6 +148,23 @@ class ChargerStatus:
     """Daily Trip: departure time, local time of the charger (v2 ``att``)."""
     daily_trip_energy: float | None = None
     """Daily Trip: energy to charge until the departure in kWh (v2 ``ate``)."""
+    pv_data_grid: float | None = None
+    """PV data received with :meth:`GoeCharger.async_set_pv_data`: power from
+    the grid in W, negative = to the grid (v2 ``pgrid``, ``None`` if none)."""
+    pv_data_pv: float | None = None
+    """PV data received: PV production in W (v2 ``ppv``)."""
+    pv_data_battery: float | None = None
+    """PV data received: power of the battery in W, negative = charging (v2 ``pakku``)."""
+    pv_data_source: str | None = None
+    """Source of the PV data, e.g. ``custom`` for data sent with ``ids`` (v2 ``dsrc``)."""
+    pv_data_age: float | None = None
+    """Seconds since the PV data was received (v2 ``rbt`` - ``inva``)."""
+    pv_average_grid: float | None = None
+    """Power from the grid in W that the PV surplus logic uses (v2 ``pvopt_averagePGrid``)."""
+    pv_average_pv: float | None = None
+    """PV production in W that the PV surplus logic uses (v2 ``pvopt_averagePPv``)."""
+    pv_average_battery: float | None = None
+    """Battery power in W that the PV surplus logic uses (v2 ``pvopt_averagePAkku``)."""
     charging_duration: float | None = None
     """Duration of the current or last charging in s (v2 ``cdi``)."""
     power_average: float | None = None
